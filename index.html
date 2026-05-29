@@ -2,6 +2,38 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
+    <script>
+      (function () {
+        if (location.protocol === "file:") {
+          document.write(
+            '<style>body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:#111315;color:#b8c0c8;font-family:system-ui,sans-serif;padding:24px;text-align:center}</style>' +
+              '<div><h1 style="color:#00b7c2;font-size:1.25rem">OLVARO</h1>' +
+              "<p>لا تفتح index.html مباشرة.</p>" +
+              "<p>شغّل <b>start-dev.bat</b> أو من PowerShell:</p>" +
+              "<p><code>cd E:\\Projects\\olvaro</code><br><code>npm run dev</code></p>" +
+              "<p>ثم افتح <b>http://localhost:5173</b></p></div>"
+          );
+          throw new Error("OLVARO must run via dev server");
+        }
+      })();
+    </script>
+    <style>
+      html,
+      body {
+        margin: 0;
+        background: #111315;
+        color: #b8c0c8;
+      }
+      #root:empty::before {
+        content: "Loading OLVARO…";
+        display: block;
+        padding: 2rem;
+        text-align: center;
+        font-family: system-ui, sans-serif;
+        letter-spacing: 0.2em;
+        color: #b8c0c8;
+      }
+    </style>
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content="OLVARO — Modern mechanical luxury watches. Precision in Motion. Engineered elegance for the modern connoisseur." />

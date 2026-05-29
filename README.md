@@ -48,7 +48,7 @@ npm run preview
 افتح PowerShell:
 
 ```powershell
-cd C:\Users\HP\Projects\velaro
+cd E:\Projects\olvaro
 
 git init
 git add .
